@@ -18,7 +18,10 @@ val users = listOf(
 // string JSON array, contoh:
 // [{"id":1,"name":"Andi"},{"id":2,"name":"Budi"},{"id":3,"name":"Citra"}]
 fun usersToJson(users: List<User>): String {
-    TODO("Ubah list User menjadi JSON array string")
+    return users.joinToString(separator = ",", prefix = "[", postfix = "]") {
+        user ->
+        """{"id"":${user.id},"name":${user.name}"}"""
+    }
 }
 
 fun main() {
@@ -26,9 +29,15 @@ fun main() {
 
     server.createContext("/users") { exchange ->
         // TODO 2: Panggil usersToJson(users), kirim sebagai response body
+        val body = usersToJson(users).toByteArray()
+
         // TODO 3: Set header "Content-Type" ke "application/json" SEBELUM
         // memanggil sendResponseHeaders — pakai exchange.responseHeaders.set(...)
+        exchange.responseHeaders.set("Content-type", "application/json")
+
         // TODO 4: sendResponseHeaders(200, ...) lalu tulis body & tutup stream
+        exchange.sendResponseHeaders(200, body.size.toLong())
+        exchange.responseBody.use {it.write(body)}
     }
 
     server.start()
