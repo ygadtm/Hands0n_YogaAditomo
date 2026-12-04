@@ -16,15 +16,6 @@ import androidx.compose.ui.unit.dp
 // Tugas: Buat reusable TextField component dengan state hoisting —
 // komponennya sendiri STATELESS (tidak punya state internal), state-nya
 // dipegang oleh parent (RegistrationForm) dan dikirim turun lewat parameter.
-//
-// Checklist:
-// [x] Stateless LabeledTextField
-// [x] Parameter: value, onValueChange
-// [x] State hoisted ke parent
-// [x] Name dan Email field
-// [x] Preview yang menampilkan "Hello, [name]!"
-// [x] Gunakan 1 komponen untuk kedua field
-
 // Stateless TextField component
 @Composable
 fun LabeledTextField(

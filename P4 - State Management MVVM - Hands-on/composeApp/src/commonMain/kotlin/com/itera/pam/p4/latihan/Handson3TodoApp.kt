@@ -23,17 +23,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 // Latihan 3: Todo App dengan ViewModel — implementasi MVVM pattern (slide P4 hal. 31)
-//
-// Checklist:
-// [x] Data class Todo
-// [x] TodoUiState dengan list
-// [x] TodoViewModel dengan StateFlow
-// [x] Add todo function
-// [x] Toggle done function
-// [x] TextField untuk input
-// [x] LazyColumn untuk list
-// [x] Checkbox untuk done
-
 // 1. Data class
 data class Todo(val id: Int, val text: String, val done: Boolean)
 
