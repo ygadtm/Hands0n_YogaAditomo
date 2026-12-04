@@ -32,10 +32,16 @@ class UserRepository {
     suspend fun getUsers(): List<RemoteUser> = fetchUsers()
 }
 
-sealed class UiState {
-    data object Loading : UiState()
-    data class Success(val users: List<RemoteUser>) : UiState()
-    data class Error(val message: String) : UiState()
+sealed interface UiState {
+    data object Loading : UiState
+    data class Success(val users: List<RemoteUser>) : UiState
+    data class Error(val message: String) : UiState
+}
+
+fun pesanUntuk(e: Exception): String = when (e) {
+    is io.ktor.client.plugins.HttpRequestTimeoutException -> "Permintaan timeout. Coba lagi."
+    is io.ktor.util.network.UnresolvedAddressException -> "Tidak ada koneksi internet. Periksa jaringanmu."
+    else -> e.message ?: "Terjadi kesalahan"
 }
 
 class UserListStateHolder(
@@ -58,7 +64,7 @@ class UserListStateHolder(
         } catch (e: Exception) {
             // TODO 4: jika gagal (catch Exception e), set _state.value ke
             //         UiState.Error(e.message ?: "Terjadi kesalahan")
-            _state.value = UiState.Error(e.message ?: "Terjadi kesalahan")
+            _state.value = UiState.Error(pesanUntuk(e))
         }
     }
 }
