@@ -19,7 +19,7 @@ Sama seperti `P1 - Pengenalan MK dan Setup Environment - Hands-on/`, ini adalah 
    - **Android** — pilih configuration `composeApp`, pilih emulator/device, klik ▶️ (atau `./gradlew :composeApp:installDebug`).
    - **Desktop** — jalankan `./gradlew :composeApp:run` dari terminal (paling cepat untuk coba-coba tanpa emulator).
    - **iOS** *(khusus Mac + Xcode)* — proyek ini **tidak menyertakan** folder `iosApp/` (proyek Xcode), sama seperti P1. Buat proyek baru lewat [kmp.jetbrains.com](https://kmp.jetbrains.com), lalu salin isi `composeApp/src/` dari folder ini.
-3. Di `App.kt`, gunakan menu untuk berpindah antara Latihan 1-3 dan Solusi 1-3 (menu berbasis state sederhana, bukan Navigation Component — itu materi Pertemuan 5).
+3. Di `App.kt`, gunakan menu untuk berpindah antara Latihan 1-3 (menu berbasis state sederhana, bukan Navigation Component — itu materi Pertemuan 5).
 4. Buka file di `composeApp/src/commonMain/kotlin/.../latihan/`, lengkapi bagian `TODO`, lalu jalankan ulang untuk melihat hasilnya.
 
 ## Daftar Latihan
